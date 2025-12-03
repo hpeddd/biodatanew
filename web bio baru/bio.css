@@ -1,0 +1,163 @@
+/* Reset */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background: linear-gradient(135deg,#1d8fe1,#5367b9,#7faec2,#d3d3d3);
+  font-family:Arial,Helvetica,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Foto */
+.container-image{display:flex;justify-content:center;margin-top:120px;}
+.image{
+  width:150px;height:200px;border-radius:45%;object-fit:cover;
+  box-shadow:0 8px 24px rgba(0,0,0,0.18);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.image:hover{
+  transform:translateY(-6px) scale(1.04);
+  box-shadow:0 18px 40px rgba(0,0,0,0.28);
+}
+.container-caption{text-align:center;color:white;margin-top:15px;}
+
+/* Biodata */
+.biodata{
+  background: linear-gradient(whitesmoke 0%,#635ea0 50%,#1e0d8f 100%);
+  padding-top:80px;padding-bottom:60px;
+}
+.text1,.text2{
+  background:white;
+  border-radius:20px;
+  padding:20px;
+  margin-top:30px;
+  color:#333;
+  box-shadow:0 8px 20px rgba(0,0,0,0.12);
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+.text1:hover,.text2:hover{
+  transform:translateY(-6px);
+  box-shadow:0 18px 36px rgba(0,0,0,0.18);
+}
+.text2{display:flex;align-items:center;justify-content:center;}
+
+/* Tombol pendidikan */
+.tombol{margin:8px 0;}
+.bio1{margin-top:12px;color:white;}
+
+/* Pengalaman kerja */
+.Achievement1{
+  padding:80px 0;
+  background: linear-gradient(#190c93,#1a1a5a,#09080f);
+  color:rgb(14, 14, 14);              /* pastikan teks judul putih agar kontras */
+  text-align:center;
+}
+.textachive{font-size:32px;font-weight:bold;text-shadow:0 2px 8px rgba(0,0,0,0.45);}
+
+/* jika kamu pakai class .pengalaman-box */
+.pengalaman-box{
+  background:whitesmoke;
+  color:#111;
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.14);
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+.pengalaman-box:hover{
+  transform:translateY(-6px);
+  box-shadow:0 22px 46px rgba(0,0,0,0.2);
+}
+
+/* Buttons (global) */
+button.btn{
+  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+  border: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+button.btn:hover{
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 34px rgba(0,0,0,0.16);
+  opacity: 0.98;
+}
+
+/* Contact */
+.contact{margin-top:60px;color:white;text-align:center;}
+/* logowa berisi: <i class="fa-..."></i> <button>Whatsapp</button> <i> <button>Instagram</button> */
+/* kita buat gaya agar terlihat seperti pasangan icon + tombol */
+.logowa{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap; /* biar responsive */
+}
+
+/* Icon style */
+.logowa i{
+  font-size:28px;
+  transition: transform .2s ease, color .2s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:34px; /* supaya selalu sebaris rapih */
+}
+.logowa i:hover{
+  transform:translateY(-3px) scale(1.12);
+  color:#00d4ff;
+}
+
+/* Tombol contact style (sedikit konsistensi) */
+.logowa button{
+  min-width:120px;
+}
+
+/* --- RESPONSIVE BEHAVIOR --- */
+/* Desktop / besar: icon dan tombol tampil di satu baris (sesuai urutan DOM)
+   Mobile: kita harapkan setiap pasangan icon+button menjadi satu baris.
+   Karena struktur DOM adalah ikon, tombol, ikon, tombol, kita pakai aturan flex-wrap
+   dan atur child element agar berperilaku sebagai "pair blocks" di layar kecil.
+*/
+
+@media (max-width: 992px){
+  /* sedikit penyesuaian pada tablet */
+  .container-image { margin-top:100px; }
+  .image { width:140px; height:185px; }
+  .text1, .text2 { padding:18px; margin-top:22px; }
+  .textachive { font-size:30px; }
+}
+
+/* Mobile: buat setiap dua child jadi satu baris (icon + button) */
+@media (max-width: 768px){
+  .container-image { margin-top:90px; }
+  .image { width:130px; height:170px; }
+
+  .text1, .text2 {
+    margin-top:18px;
+    padding:16px;
+    font-size:15px;
+  }
+
+  .Achievement1 { padding:60px 18px; }
+
+  /* setiap child mengambil hampir setengah baris agar pasangan (icon+button) tampil bersebelahan */
+  .logowa {
+    gap:12px;
+    justify-content:center;
+  }
+  .logowa > * {
+    flex: 0 0 48%;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:10px;
+  }
+  .logowa i { font-size:26px; margin-right:8px; }
+  .logowa button { min-width: auto; padding:8px 12px; }
+}
+
+/* Very small */
+@media (max-width: 420px){
+  .image { width:110px; height:150px; }
+  .textachive { font-size:26px; }
+  .logowa > * { flex: 0 0 100%; justify-content:center; }
+  .logowa button { width:60%; text-align:center; }
+}
